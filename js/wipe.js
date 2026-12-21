@@ -250,6 +250,10 @@
   canvas.addEventListener('pointerup', endStroke);
   canvas.addEventListener('pointerleave', endStroke);
   canvas.addEventListener('pointercancel', endStroke);
+  // 휴대폰: 닦는 동안 페이지가 같이 스크롤되지 않게 터치 기본 동작을 막음
+  ['touchstart', 'touchmove'].forEach(function (t) {
+    canvas.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false });
+  });
 
   function checkUser() {
     if (state !== 'user') return;

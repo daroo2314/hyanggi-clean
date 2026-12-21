@@ -454,3 +454,7 @@ section { scroll-margin-top: 64px; }
   .q-call { order: 3; }
   .q-call:hover { background: #0B5A41; }
 }
+
+/* 휴대폰에서 걸레로 닦을 때 화면이 같이 스크롤되지 않도록 */
+.wipe, .wipe * { touch-action: none; }
+.wipe { overscroll-behavior: contain; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
