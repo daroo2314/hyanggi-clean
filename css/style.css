@@ -477,3 +477,19 @@ section { scroll-margin-top: 64px; }
   .wipe.show-hint .wipe-hint { transform: none; }
   .wipe-hint .dot { width: 6px; height: 6px; }
 }
+
+/* 모바일 2차 조정: 닦기 화면 크게, 고객후기 2열 */
+@media (max-width: 1023px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr) 46%; column-gap: 12px; }
+  .hero-text > .headline { font-size: clamp(26px, 7.8vw, 52px); }
+  .wipe-hint { font-size: 11px; }
+}
+@media (max-width: 719px) {
+  .review-list { columns: 2; column-gap: 10px; }
+  .review { margin-bottom: 10px; padding: 14px 13px; }
+  .review blockquote { font-size: 13.5px; line-height: 1.6; }
+  .review blockquote::before { font-size: 11px; margin-bottom: 6px; letter-spacing: 1px; }
+  .review figcaption { font-size: 11.5px; margin-top: 8px; line-height: 1.45; }
+  .contact-row { grid-template-columns: 64px 1fr auto; }
+  .c-value { font-size: 17px; overflow-wrap: normal; }
+}
