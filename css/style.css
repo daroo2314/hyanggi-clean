@@ -458,3 +458,22 @@ section { scroll-margin-top: 64px; }
 /* 휴대폰에서 걸레로 닦을 때 화면이 같이 스크롤되지 않도록 */
 .wipe, .wipe * { touch-action: none; }
 .wipe { overscroll-behavior: contain; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+
+/* 모바일: 헤드라인 오른쪽 빈 공간에 닦기 화면 배치 */
+@media (max-width: 1023px) {
+  .hero { padding-top: 24px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) 38%; column-gap: 14px; row-gap: 0; align-items: center; }
+  .hero-text { display: contents; }
+  .hero-text > * { grid-column: 1 / -1; }
+  .hero-text > .eyebrow { grid-row: 1; }
+  .hero-text > .headline { grid-column: 1; grid-row: 2; margin-top: 14px; font-size: clamp(28px, 8.4vw, 52px); }
+  .hero-visual { order: 0; grid-column: 2; grid-row: 2; margin-top: 14px; }
+  .wipe { aspect-ratio: 3 / 4; border-radius: 12px; }
+  .wipe-logo { width: 46%; }
+  .wipe-word b { font-size: 15px; }
+  .wipe-word span { font-size: 8px; letter-spacing: .3em; margin-right: -.3em; }
+  .rag { width: clamp(44px, 34%, 80px); }
+  .wipe-hint { left: 6px; right: 6px; bottom: 6px; transform: translateY(6px); justify-content: center; padding: 5px 6px; font-size: 10.5px; gap: 5px; }
+  .wipe.show-hint .wipe-hint { transform: none; }
+  .wipe-hint .dot { width: 6px; height: 6px; }
+}
