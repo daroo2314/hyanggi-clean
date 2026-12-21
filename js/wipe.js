@@ -7,9 +7,10 @@
   var ctx = canvas.getContext('2d');
   var sq = root.querySelector('.squeegee');
   var sparkBox = root.querySelector('.wipe-sparkles');
+  var rag = root.querySelector('.rag');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (reduce || !ctx) { canvas.style.display = 'none'; return; }
+  if (reduce || !ctx) { canvas.style.display = 'none'; if (rag) rag.style.display = 'none'; return; }
 
   var W, H, dpr, grime;
   var state = 'idle';      // idle | auto | user | clean
@@ -196,12 +197,23 @@
     later(autoWipe, 1300);
   }
 
-  // ---------- 직접 닦기 ----------
-  var last = null, idleTimer = null;
+  // ---------- 직접 닦기 (손걸레) ----------
+  var last = null, idleTimer = null, lastCss = null, tilt = 0;
   function pos(e) {
     var r = canvas.getBoundingClientRect();
-    return { x: (e.clientX - r.left) * dpr, y: (e.clientY - r.top) * dpr };
+    return { x: (e.clientX - r.left) * dpr, y: (e.clientY - r.top) * dpr, cx: e.clientX - r.left, cy: e.clientY - r.top };
   }
+  function ragWidth() { return (rag.offsetWidth || 80) * .9 * dpr; }
+  function moveRag(p) {
+    if (lastCss) {
+      var vx = p.cx - lastCss.cx;
+      tilt = tilt * .7 + Math.max(-18, Math.min(18, vx * 1.2)) * .3;
+    }
+    lastCss = p;
+    var w = rag.offsetWidth || 80;
+    rag.style.transform = 'translate(' + (p.cx - w / 2) + 'px,' + (p.cy - w * .4) + 'px) rotate(' + tilt.toFixed(1) + 'deg)';
+  }
+
   canvas.addEventListener('pointerdown', function (e) {
     clearTimers();
     if (state === 'clean' || canvas.classList.contains('fade')) { // 깨끗하면 다시 더럽혀서 닦게
@@ -210,20 +222,27 @@
     state = 'user';
     sq.classList.remove('on');
     root.classList.remove('show-hint');
+    if (canvas.setPointerCapture) { try { canvas.setPointerCapture(e.pointerId); } catch (err) {} }
     last = pos(e);
-    erase(last.x, last.y, last.x + .1, last.y, W * .16);
+    moveRag(last);
+    rag.classList.add('on', 'press');
+    erase(last.x, last.y, last.x + .1, last.y, ragWidth());
   });
   canvas.addEventListener('pointermove', function (e) {
-    if (state !== 'user' || !last) return;
-    if (e.pointerType === 'mouse' && e.buttons === 0) { last = null; return; }
     var p = pos(e);
-    erase(last.x, last.y, p.x, p.y, W * .16);
+    if (e.pointerType === 'mouse') { rag.classList.add('on'); moveRag(p); }
+    if (state !== 'user' || !last) return;
+    if (e.pointerType === 'mouse' && e.buttons === 0) { last = null; rag.classList.remove('press'); return; }
+    moveRag(p);
+    erase(last.x, last.y, p.x, p.y, ragWidth());
     last = p;
     clearTimeout(idleTimer);
     idleTimer = setTimeout(checkUser, 500);
   });
-  function endStroke() {
+  function endStroke(e) {
     last = null;
+    rag.classList.remove('press');
+    if (!e || e.pointerType !== 'mouse' || e.type === 'pointerleave') { rag.classList.remove('on'); lastCss = null; }
     if (state !== 'user') return;
     clearTimeout(idleTimer);
     idleTimer = setTimeout(checkUser, 300);
