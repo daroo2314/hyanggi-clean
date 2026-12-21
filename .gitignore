@@ -1,0 +1,15 @@
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/css/
+!/js/
+!/images/
+/images/*
+!/images/illust/
+/images/illust/hero.svg
+!/images/hyanggi_logo_header.png
+!/images/hyanggi_logo_white_transparent.png
+!/images/hyanggi_favicon.png
+!/images/hyanggi_symbol.png
+!/images/og-image.png
