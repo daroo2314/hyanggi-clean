@@ -185,7 +185,17 @@
     root.classList.add('done');
     sparkles();
     later(function () { root.classList.add('show-hint'); }, 900);
-    later(resetDirty, 6500);
+    later(resetDirty, 2600);             // 반짝임이 끝나면 다시 얼룩진 유리로
+  }
+
+  // 얼룩진 상태에서 안내 문구를 띄우고 손님이 닦기를 기다림.
+  // 3초 동안 아무 동작이 없으면 자동으로 닦는 장면을 보여 줌.
+  var WAIT_MS = 3000;
+  function waitForUser() {
+    clearTimers();
+    state = 'waiting';
+    root.classList.add('show-hint');
+    later(autoWipe, WAIT_MS);
   }
 
   function resetDirty() {
@@ -193,8 +203,7 @@
     root.classList.remove('done');
     paintDirty();
     canvas.classList.remove('fade');
-    state = 'idle';
-    later(autoWipe, 1300);
+    waitForUser();
   }
 
   // ---------- 직접 닦기 (손걸레) ----------
@@ -231,6 +240,7 @@
   canvas.addEventListener('pointermove', function (e) {
     var p = pos(e);
     if (e.pointerType === 'mouse') { rag.classList.add('on'); moveRag(p); }
+    if (state === 'waiting') waitForUser();   // 마우스를 움직이는 동안은 자동 닦기를 미룸
     if (state !== 'user' || !last) return;
     if (e.pointerType === 'mouse' && e.buttons === 0) { last = null; rag.classList.remove('press'); return; }
     moveRag(p);
@@ -259,8 +269,8 @@
     if (state !== 'user') return;
     if (clearedRatio() > .62) { finishClean(); }
     else {
-      // 손을 떼고 4초가 지나면 자동으로 마저 닦음
-      later(function () { if (state === 'user' && !last) { autoWipe(); } }, 4000);
+      // 손을 떼고 3초가 지나면 자동으로 마저 닦음
+      later(function () { if (state === 'user' && !last) { autoWipe(); } }, WAIT_MS);
     }
   }
 
