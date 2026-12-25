@@ -1,7 +1,7 @@
 (function () {
   /* ===== 설정 =====
-     카카오톡 채널이 생기면 아래 주소만 넣으면 됩니다. 예: 'https://pf.kakao.com/_xxxxx/chat' */
-  var KAKAO_CHANNEL_URL = '';
+     카카오톡 채널 주소 (향기청소 채널: https://pf.kakao.com/_swukX) */
+  var KAKAO_CHANNEL_URL = 'https://pf.kakao.com/_swukX/chat';
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -46,7 +46,7 @@
     if (KAKAO_CHANNEL_URL) {
       a.href = KAKAO_CHANNEL_URL;
       a.target = '_blank';
-      a.rel = 'noopener';
+      a.rel = 'noopener noreferrer';
     } else {
       a.addEventListener('click', function (e) {
         e.preventDefault();
