@@ -159,48 +159,29 @@
       if (prev) erase(prev.x * dpr, prev.y * dpr, pt.x * dpr, pt.y * dpr, L * .98 * dpr);
       prev = pt;
       setSqueegee(pt.x, pt.y, pt.a, L);
-      trailSpark(pt.x - Math.cos(pt.a) * 12, pt.y - Math.sin(pt.a) * 12);
       if (p < 1) rafId = requestAnimationFrame(frame);
       else finishClean();
     }
     rafId = requestAnimationFrame(frame);
   }
 
-  // 다 닦였을 때: 크고 잘 보이는 반짝임 + 유리 위 빛 지나감
+  // 다 닦였을 때: 깨끗해졌다는 느낌만 주는 반짝임 + 유리 위 빛 지나감
   function sparkles() {
     sparkBox.innerHTML = '';
     var pw = root.clientWidth || 300;
     var colors = ['', 'gold', 'mint', 'gold'];
-    for (var i = 0; i < 22; i++) {
+    for (var i = 0; i < 15; i++) {
       var el = document.createElement('i');
       el.style.left = rand(6, 94) + '%';
       el.style.top = rand(6, 94) + '%';
-      el.style.setProperty('--s', Math.round(rand(.06, .16) * pw) + 'px');
-      el.style.setProperty('--dl', (i * 60) + 'ms');
+      el.style.setProperty('--s', Math.round(rand(.045, .11) * pw) + 'px');
+      el.style.setProperty('--dl', (i * 70) + 'ms');
       el.className = colors[i % 4];
       sparkBox.appendChild(el);
     }
     root.classList.remove('flash');
     void root.offsetWidth;
     root.classList.add('flash');
-  }
-
-  // 닦는 동안 걸레·밀대 뒤로 작은 반짝임이 따라옴
-  var lastTrail = 0;
-  function trailSpark(cx, cy) {
-    var now = Date.now();
-    if (now - lastTrail < 90) return;
-    var pw = root.clientWidth || 300, ph = root.clientHeight || 300;
-    if (cx < 0 || cy < 0 || cx > pw || cy > ph) return;
-    lastTrail = now;
-    var el = document.createElement('i');
-    el.className = 'trail' + (Math.random() < .5 ? ' gold' : '');
-    el.style.left = (cx + rand(-.07, .07) * pw) + 'px';
-    el.style.top = (cy + rand(-.07, .07) * pw) + 'px';
-    el.style.setProperty('--s', Math.round(rand(.04, .08) * pw) + 'px');
-    el.style.setProperty('--dl', '0ms');
-    sparkBox.appendChild(el);
-    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1000);
   }
 
   function finishClean() {
@@ -271,7 +252,6 @@
     moveRag(p);
     erase(last.x, last.y, p.x, p.y, ragWidth());
     last = p;
-    trailSpark(p.cx, p.cy);
     clearTimeout(idleTimer);
     idleTimer = setTimeout(checkUser, 500);
   });
