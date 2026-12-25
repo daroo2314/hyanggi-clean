@@ -514,7 +514,28 @@ section { scroll-margin-top: 64px; }
 .case-list { display: grid; gap: 12px; margin-top: 20px; }
 .case { padding: 22px 20px; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--point); }
 .case-tag { font-size: 12px; font-weight: 800; color: var(--point); letter-spacing: .02em; }
-.case h3 { margin-top: 6px; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; }
+.case h4 { margin-top: 6px; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; }
 .case p:last-child { margin-top: 8px; font-size: 14.5px; line-height: 1.7; color: var(--ink-2); }
 @media (min-width: 720px) { .case-list { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
 @media (min-width: 1024px) { .case-list { grid-template-columns: repeat(3, 1fr); } .cases { margin-top: 64px; padding-top: 48px; } }
+
+/* 자주 묻는 질문 + 추천 요약 */
+.faq-sec { padding: 72px 0; background: var(--paper); border-top: 1px solid var(--line); }
+.reco { padding: 22px 20px; border-radius: var(--radius); background: var(--point-soft); }
+.reco h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; color: var(--point); }
+.reco ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.reco li { position: relative; padding-left: 22px; font-size: 15px; color: var(--ink-2); }
+.reco li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 10px; height: 6px; border-left: 2px solid var(--point); border-bottom: 2px solid var(--point); transform: rotate(-45deg); }
+.faq-list { margin-top: 24px; border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 2px; cursor: pointer; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+.faq-item summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; color: var(--point); background: var(--point-soft); transition: transform .3s; }
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item p { padding: 0 2px 20px; font-size: 15px; line-height: 1.75; color: var(--ink-2); }
+@media (min-width: 1024px) {
+  .faq-sec { padding: 110px 0; }
+  .reco ul { grid-template-columns: repeat(2, 1fr); column-gap: 32px; }
+  .faq-item summary h3 { font-size: 18px; }
+}
