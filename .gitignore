@@ -2,6 +2,9 @@
 !/.gitignore
 !/.nojekyll
 !/index.html
+!/dongducheon/
+!/bundang/
+!/special/
 !/css/
 !/js/
 !/images/
@@ -16,3 +19,5 @@
 !/robots.txt
 !/sitemap.xml
 !/llms.txt
+!/googlece1c4718cd98f2e4.html
+!/CNAME

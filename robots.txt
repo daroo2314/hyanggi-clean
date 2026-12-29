@@ -37,4 +37,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://daroo2314.github.io/hyanggi-clean/sitemap.xml
+Sitemap: https://xn--ok0b408ag8hm4i.kr/sitemap.xml
